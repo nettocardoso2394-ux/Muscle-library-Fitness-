@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Muscle Matrix AI - Transform Your Body in 30 Days</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #FF8C42;
+            --accent: #FFD93D;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --light: #ffffff;
+            --gray: #888;
+            --success: #00C853;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            height: auto;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* CORREÇÃO CRÍTICA: Altura automática no mobile */
+        html, body {
+            height: auto;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+        }
+
+        /* Indicador de Scroll */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        .scroll-indicator p {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .scroll-indicator i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Hero Section - CORRIGIDA */
+        .hero {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(10,10,10,0.9));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,107,53,0.2);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: var(--gray);
+            margin-bottom: 25px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .urgency-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,107,53,0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 25px 0;
+        }
+
+        .urgency-text {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .countdown-item {
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .countdown-item .number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            display: block;
+        }
+
+        .countdown-item .label {
+            font-size: 10px;
+            color: var(--gray);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .price-display {
+            margin: 25px 0;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 1.3rem;
+            margin-right: 10px;
+        }
+
+        .price-current {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .price-current span {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            margin: 10px 0;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .guarantee-line {
+            margin-top: 15px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .guarantee-line i {
+            color: var(--success);
+            margin-right: 5px;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .section-title .highlight {
+            color: var(--primary);
+        }
+
+        /* Problem Section - LAYOUT HORIZONTAL */
+        .problem {
+            background: var(--dark);
+        }
+
+        .problem-intro {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .problem-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .problem-card i {
+            font-size: 1.5rem;
+            color: #ff4444;
+            flex-shrink: 0;
+        }
+
+        .problem-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+
+        .problem-card p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* Solution Section */
+        .solution {
+            background: linear-gradient(to bottom, var(--dark), var(--darker));
+        }
+
+        .product-box {
+            background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(255,140,66,0.05));
+            border: 2px solid rgba(255,107,53,0.3);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .product-box i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .product-box h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-box .big-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .product-box p {
+            color: var(--gray);
+            margin-top: 10px;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list i {
+            color: var(--success);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Modules */
+        .modules {
+            background: var(--darker);
+        }
+
+        .module-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,107,53,0.2);
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .module-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,107,53,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .module-title h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .module-title span {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .module-list {
+            list-style: none;
+        }
+
+        .module-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .module-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* AI Section - GRID 2 COLUNAS */
+        .ai-section {
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .ai-badge i {
+            color: var(--accent);
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .ai-feature {
+            background: rgba(255,255,255,0.03);
+            padding: 20px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ai-feature i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .ai-feature h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .ai-feature p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--darker);
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .author-info h4 {
+            font-size: 0.95rem;
+        }
+
+        .author-info span {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(255,140,66,0.05));
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 35px;
+            transform: rotate(45deg);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .pricing-header h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .pricing-header p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .price-tag {
+            margin: 25px 0;
+        }
+
+        .price-old {
+            font-size: 1.5rem;
+            color: var(--gray);
+            text-decoration: line-through;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .price-new {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .price-new span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .savings-badge {
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .bonus-list {
+            text-align: left;
+            list-style: none;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+
+        .bonus-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .bonus-list i {
+            color: var(--accent);
+        }
+
+        .scarcity-alert {
+            background: rgba(255,0,0,0.1);
+            border: 1px solid rgba(255,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .scarcity-alert p {
+            color: #ff6666;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .stock-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        /* Guarantee */
+        .guarantee {
+            background: var(--darker);
+            text-align: center;
+        }
+
+        .guarantee-seal {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--success), #00b248);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0,200,83,0.3);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,200,83,0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(0,200,83,0); }
+        }
+
+        .guarantee-seal i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .guarantee-seal span {
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        .guarantee-text {
+            max-width: 500px;
+            margin: 0 auto;
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .guarantee-text strong {
+            color: var(--light);
+        }
+
+        /* FAQ */
+        .faq {
+            background: var(--dark);
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+            padding: 0 15px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 15px;
+        }
+
+        .faq-answer p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(to bottom, var(--darker), var(--dark));
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .final-cta h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            margin-bottom: 20px;
+        }
+
+        .options-box {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .option {
+            margin-bottom: 20px;
+        }
+
+        .option:last-child {
+            margin-bottom: 0;
+        }
+
+        .option-label {
+            color: #ff6666;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .option-label.good {
+            color: var(--success);
+        }
+
+        .option p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Social Proof Popup */
+        .social-proof-popup {
+            position: fixed;
+            bottom: 90px;
+            left: 15px;
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            padding: 12px 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 999;
+            display: none;
+            animation: slideIn 0.5s ease;
+            max-width: 280px;
+            border-left: 4px solid var(--success);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .social-proof-popup .name {
+            font-weight: 700;
+            color: #000;
+            font-size: 0.9rem;
+        }
+
+        .social-proof-popup .action {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .social-proof-popup .time {
+            font-size: 0.75rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            display: none;
+            border: 2px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Trust badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            opacity: 0.5;
+        }
+
+        .trust-badges i {
+            font-size: 1.5rem;
+            color: var(--gray);
+        }
+
+        /* Indicador de seção */
+        .section-indicator {
+            text-align: center;
+            padding: 10px;
+            color: var(--gray);
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.02);
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Floating CTA -->
+    <a href="#pricing" class="floating-cta" id="floatingCta">
+        <i class="fas fa-fire"></i> Get $39 Access
+    </a>
+
+    <!-- Social Proof Popup -->
+    <div class="social-proof-popup" id="socialProof">
+        <div class="name" id="proofName">John from USA</div>
+        <div class="action">just purchased Muscle Matrix AI</div>
+        <div class="time" id="proofTime">2 minutes ago</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i> Limited Launch Special - 84% OFF
+            </div>
+            
+            <h1>
+                Stop Guessing.<br>
+                <span class="highlight">Start Growing.</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                The <strong>30-Blueprint System</strong> to Build Muscle, Burn Fat, and Transform Your Body in 30 Days
+            </p>
+            
+            <div class="urgency-box">
+                <div class="urgency-text">
+                    <i class="fas fa-clock"></i> Offer Expires In:
+                </div>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="number" id="hours">06</span>
+                        <div class="label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number" id="minutes">45</span>
+                        <div class="label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number" id="seconds">22</span>
+                        <div class="label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-display">
+                <span class="price-original">$600+</span>
+                <span class="price-current">$39<span> / one-time</span></span>
+            </div>
+            
+            <a href="#pricing" class="btn-primary">
+                <i class="fas fa-download"></i> YES! Give Me Instant Access
+            </a>
+            
+            <p class="guarantee-line">
+                <i class="fas fa-shield-alt"></i> 30-Day Money-Back Guarantee
+            </p>
+            
+            <div class="trust-badges">
+                <i class="fas fa-lock" title="Secure"></i>
+                <i class="fas fa-shield-alt" title="Protected"></i>
+                <i class="fab fa-cc-visa" title="Visa"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+            </div>
+        </div>
+        
+        <!-- INDICADOR DE SCROLL -->
+        <div class="scroll-indicator">
+            <p>Scroll Down</p>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <div class="section-indicator">
+        <i class="fas fa-ellipsis-h"></i> Scroll to see more <i class="fas fa-ellipsis-h"></i>
+    </div>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <h2 class="section-title fade-in">
+            Tired of <span class="highlight">Fitness Confusion?</span>
+        </h2>
+        
+        <p class="problem-intro fade-in">
+            You've tried everything. Nothing sticks. Here's why:
+        </p>
+        
+        <div class="problem-grid">
+            <div class="problem-card fade-in">
+                <i class="fas fa-video-slash"></i>
+                <div>
+                    <h3>Random YouTube Workouts</h3>
+                    <p>Zero progression, zero results. Just endless confusion.</p>
+                </div>
+            </div>
+            
+            <div class="problem-card fade-in">
+                <i class="fas fa-dollar-sign"></i>
+                <div>
+                    <h3>Expensive Trainers</h3>
+                    <p>$100+ per session just to count reps. No real education.</p>
+                </div>
+            </div>
+            
+            <div class="problem-card fade-in">
+                <i class="fas fa-utensils"></i>
+                <div>
+                    <h3>Complicated Diets</h3>
+                    <p>Meal plans requiring PhD-level prep. Impossible to sustain.</p>
+                </div>
+            </div>
+            
+            <div class="problem-card fade-in">
+                <i class="fas fa-flask"></i>
+                <div>
+                    <h3>"Bro Science" Everywhere</h3>
+                    <p>Contradictory advice. Who's right? Who's wrong?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <h2 class="section-title fade-in">
+            Introducing: <span class="highlight">Muscle Matrix AI</span>
+        </h2>
+        
+        <div class="product-box fade-in">
+            <i class="fas fa-book-open"></i>
+            <h3>THE ULTIMATE FITNESS LIBRARY</h3>
+            <div class="big-number">30</div>
+            <p>Complete Guides • 900+ Pages • Instant Access</p>
+        </div>
+        
+        <ul class="features-list fade-in">
+            <li><i class="fas fa-check-circle"></i> <strong>10 Muscle Building Books</strong> - Science-based hypertrophy</li>
+            <li><i class="fas fa-check-circle"></i> <strong>10 Workout Systems</strong> - 12-week periodized programs</li>
+            <li><i class="fas fa-check-circle"></i> <strong>10 Nutrition Guides</strong> - Simple macro strategies</li>
+            <li><i class="fas fa-check-circle"></i> <strong>AI-Optimized</strong> - Latest research integrated</li>
+            <li><i class="fas fa-check-circle"></i> <strong>Home & Gym</strong> - Options for every setup</li>
+        </ul>
+    </section>
+
+    <!-- Modules -->
+    <section class="modules">
+        <h2 class="section-title fade-in">
+            What's <span class="highlight">Inside?</span>
+        </h2>
+        
+        <div class="module-card fade-in">
+            <div class="module-header">
+                <div class="module-icon"><i class="fas fa-dumbbell"></i></div>
+                <div class="module-title">
+                    <h3>MUSCLE BUILDING</h3>
+                    <span>10 Complete Books</span>
+                </div>
+            </div>
+            <ul class="module-list">
+                <li>Hypertrophy science decoded</li>
+                <li>Progressive overload systems</li>
+                <li>Muscle specialization</li>
+                <li>Recovery optimization</li>
+            </ul>
+        </div>
+        
+        <div class="module-card fade-in">
+            <div class="module-header">
+                <div class="module-icon"><i class="fas fa-running"></i></div>
+                <div class="module-title">
+                    <h3>WORKOUT SYSTEMS</h3>
+                    <span>10 Complete Programs</span>
+                </div>
+            </div>
+            <ul class="module-list">
+                <li>12-week periodized plans</li>
+                <li>Home gym solutions</li>
+                <li>Advanced gym protocols</li>
+                <li>30-minute workouts</li>
+            </ul>
+        </div>
+        
+        <div class="module-card fade-in">
+            <div class="module-header">
+                <div class="module-icon"><i class="fas fa-apple-alt"></i></div>
+                <div class="module-title">
+                    <h3>NUTRITION</h3>
+                    <span>10 Diet Blueprints</span>
+                </div>
+            </div>
+            <ul class="module-list">
+                <li>Macro calculation made simple</li>
+                <li>Meal planning for any goal</li>
+                <li>Supplement guides</li>
+                <li>Diet psychology</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- AI Section -->
+    <section class="ai-section">
+        <div class="ai-badge fade-in">
+            <i class="fas fa-robot"></i>
+            <span>AI + Human Expertise</span>
+        </div>
+        
+        <h2 class="section-title fade-in">
+            Built <span class="highlight">Differently</span>
+        </h2>
+        
+        <p style="color: var(--gray); max-width: 500px; margin: 0 auto;" class="fade-in">
+            We fed <strong>50+ years of sports science</strong> into AI, then verified every output with certified coaches.
+        </p>
+        
+        <div class="ai-grid">
+            <div class="ai-feature fade-in">
+                <i class="fas fa-brain"></i>
+                <h4>No Bro Science</h4>
+                <p>Peer-reviewed only</p>
+            </div>
+            
+            <div class="ai-feature fade-in">
+                <i class="fas fa-sync-alt"></i>
+                <h4>Always Updated</h4>
+                <p>New research added</p>
+            </div>
+            
+            <div class="ai-feature fade-in">
+                <i class="fas fa-check-double"></i>
+                <h4>Zero Conflicts</h4>
+                <p>Training + nutrition sync</p>
+            </div>
+            
+            <div class="ai-feature fade-in">
+                <i class="fas fa-bolt"></i>
+                <h4>Instant Use</h4>
+                <p>No fluff, just action</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title fade-in">
+            What People <span class="highlight">Are Saying</span>
+        </h2>
+        
+        <div class="testimonial-card fade-in">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p>"I've spent thousands on trainers. This $39 library has more value than everything combined."</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">MK</div>
+                <div class="author-info">
+                    <h4>Mike K.</h4>
+                    <span>Personal Trainer, Texas</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonial-card fade-in">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p>"Finally, a program that explains WHY not just WHAT. Lost 15lbs in 6 weeks."</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">SL</div>
+                <div class="author-info">
+                    <h4>Sarah L.</h4>
+                    <span>Marketing Executive, UK</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonial-card fade-in">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p>"The nutrition guides alone are worth $100+. Simple, science-based, no BS."</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">JR</div>
+                <div class="author-info">
+                    <h4>James R.</h4>
+                    <span>Software Engineer, CA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title fade-in">
+            Investment That <span class="highlight">Pays For Itself</span>
+        </h2>
+        
+        <div class="pricing-card fade-in">
+            <div class="pricing-header">
+                <h3>Muscle Matrix AI</h3>
+                <p>Complete 30-Book Library</p>
+            </div>
+            
+            <div class="price-tag">
+                <span class="price-old">$600+</span>
+                <div class="price-new">$39<span> USD</span></div>
+            </div>
+            
+            <div class="savings-badge">
+                <i class="fas fa-piggy-bank"></i> You Save $561 (94% OFF)
+            </div>
+            
+            <ul class="bonus-list">
+                <li><i class="fas fa-gift"></i> <strong>BONUS #1:</strong> Supplement Cheat Sheet ($29 Value)</li>
+                <li><i class="fas fa-gift"></i> <strong>BONUS #2:</strong> Home Gym Setup Guide ($39 Value)</li>
+                <li><i class="fas fa-gift"></i> <strong>BONUS #3:</strong> Progress Tracking System ($19 Value)</li>
+                <li><i class="fas fa-infinity"></i> <strong>Lifetime Updates</strong> (Priceless)</li>
+            </ul>
+            
+            <div class="scarcity-alert">
+                <p><i class="fas fa-exclamation-triangle"></i> Limited Launch Pricing</p>
+                <div class="stock-number">
+                    <span id="stockCount">347</span> / 500 spots taken
+                </div>
+                <p style="font-size: 0.8rem; margin-top: 5px; color: var(--gray);">Price increases to $197 at 500</p>
+            </div>
+            
+            <a href="https://hotmart.com/en/marketplace/products/the-ultimate-fitness-digital-library/X104744767J" class="btn-primary" style="margin-top: 10px;">
+                <i class="fas fa-shopping-cart"></i> GET INSTANT ACCESS - $39
+            </a>
+            
+            <p style="margin-top: 15px; font-size: 0.8rem; color: var(--gray);">
+                <i class="fas fa-lock"></i> Secure Checkout • Instant Download • 30-Day Guarantee
+            </p>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee">
+        <div class="guarantee-seal fade-in">
+            <i class="fas fa-shield-alt"></i>
+            <span>30 Days</span>
+        </div>
+        
+        <h2 class="section-title fade-in">
+            "Results or Refund"<br><span class="highlight">Guarantee</span>
+        </h2>
+        
+        <p class="guarantee-text fade-in">
+            Try the entire library for <strong>30 days</strong>. Implement just ONE workout program.
+            <br><br>
+            If you don't feel more confident and closer to your goals...
+            <br><br>
+            <span style="color: var(--primary); font-weight: 700;">We'll refund every penny. No questions.</span>
+        </p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <h2 class="section-title fade-in">
+            Common <span class="highlight">Questions</span>
+        </h2>
+        
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Is this really created by AI? Is quality good?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes! We used AI to analyze 50+ years of sports science, then verified every output with certified coaches. The result is scientifically accurate content free from "bro science" myths.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Do I need gym access or can I train at home?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Both! Includes dedicated home workout programs (minimal equipment) AND advanced gym protocols. You choose what fits your lifestyle.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Is this for beginners or advanced?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>All levels. Progressive programs start with fundamentals (perfect for beginners) to advanced periodization for experienced athletes.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>How do I access after purchase?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Immediate digital download. After purchase on Hotmart, you get access to a secure page with all 30 ebooks in PDF format. Read on any device or print them.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>What if I don't like it? Real refund?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Absolutely. 30-day "results or refund" guarantee. Don't love it? Email us for a full refund within 30 days. No questions asked. We take all the risk.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2 class="fade-in">
+            You Have <span style="color: var(--primary);">Two Options:</span>
+        </h2>
+        
+        <div class="options-box fade-in">
+            <div class="option">
+                <span class="option-label">OPTION 1</span>
+                <p>Keep doing what you're doing. Keep guessing. Keep plateauing.</p>
+            </div>
+            
+            <div class="option">
+                <span class="option-label good">OPTION 2 (RECOMMENDED)</span>
+                <p>Invest $39 (less than dinner for two) and get the complete blueprint system.</p>
+            </div>
+        </div>
+        
+        <div class="urgency-box fade-in" style="max-width: 400px; margin: 30px auto;">
+            <p style="color: var(--accent); font-weight: 700; margin-bottom: 10px;">
+                <i class="fas fa-fire"></i> Only <span id="finalStock">153</span> spots left at $39
+            </p>
+            <a href="https://hotmart.com/en/marketplace/products/the-ultimate-fitness-digital-library/X104744767J" class="btn-primary">
+                <i class="fas fa-bolt"></i> YES! I WANT INSTANT ACCESS
+            </a>
+        </div>
+        
+        <p style="color: var(--gray); font-size: 0.8rem;" class="fade-in">
+            <i class="fas fa-lock"></i> Secure SSL Checkout • Instant Delivery • 30-Day Guarantee
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Muscle Matrix AI. All rights reserved.</p>
+        <p style="margin-top: 10px;">
+            <a href="#">Privacy</a> | 
+            <a href="#">Terms</a> | 
+            <a href="#">Support</a>
+        </p>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+            
+            // Show floating CTA after scrolling 20%
+            if (scrolled > 20) {
+                document.getElementById('floatingCta').style.display = 'block';
+            } else {
+                document.getElementById('floatingCta').style.display = 'none';
+            }
+            
+            // Hide scroll indicator after scrolling
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (scrollIndicator && winScroll > 100) {
+                scrollIndicator.style.opacity = '0';
+            }
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date(now);
+            endOfDay.setHours(23, 59, 59, 999);
+            
+            const diff = endOfDay - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Social Proof Popup
+        const names = [
+            'John from USA', 'Maria from Brazil', 'Alex from UK', 'Chen from China', 
+            'Sofia from Italy', 'Hans from Germany', 'Yuki from Japan', 'Pierre from France',
+            'Carlos from Spain', 'Emma from Australia', 'Raj from India', 'Lars from Norway'
+        ];
+        
+        const times = ['just now', '2 min ago', '5 min ago', '8 min ago', '12 min ago'];
+        
+        function showSocialProof() {
+            const popup = document.getElementById('socialProof');
+            const name = names[Math.floor(Math.random() * names.length)];
+            const time = times[Math.floor(Math.random() * times.length)];
+            
+            document.getElementById('proofName').textContent = name;
+            document.getElementById('proofTime').textContent = time;
+            
+            popup.style.display = 'block';
+            
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 4000);
+        }
+        
+        setTimeout(showSocialProof, 8000);
+        setInterval(() => {
+            showSocialProof();
+        }, Math.random() * 15000 + 25000);
+
+        // Stock Counter
+        let currentStock = 347;
+        const maxStock = 500;
+        
+        function updateStock() {
+            if (currentStock < maxStock) {
+                currentStock += Math.floor(Math.random() * 3) + 1;
+                if (currentStock > maxStock) currentStock = maxStock;
+                
+                document.getElementById('stockCount').textContent = currentStock;
+                document.getElementById('finalStock').textContent = maxStock - currentStock;
+            }
+        }
+        
+        setInterval(updateStock, Math.random() * 180000 + 120000);
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Fade in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
